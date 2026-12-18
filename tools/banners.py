@@ -14,7 +14,9 @@ import numpy as np
 
 import nitro
 
-SKILL = Path("C:/Users/Nathan/.claude/plugins/cache/retro-translation/translate-retro-game/d6945f695321/skills/translate-retro-game")
+import skill  # noqa: E402
+
+SKILL = Path(skill.SKILL)
 # cell bank: (main line, small line above it or "")
 BANNERS = {
     5505: ("First Slash", ""), 5509: ("Flash Slash", ""), 5512: ("Spinning Cut", ""),
@@ -70,7 +72,7 @@ def mask(text, size, width, height, italic=0.22):
     import typeset
     from PIL import Image
     while True:
-        img = typeset.text_image(400, 64, text, font_name="sans-b", size=size, fill=(255, 255, 255, 255), pad=0)
+        img = typeset.text_image(400, 64, text, font_name="C:/Windows/Fonts/arialbd.ttf", size=size, fill=(255, 255, 255, 255), pad=0)
         img = img.transform(img.size, Image.AFFINE, (1, italic, -italic * 32, 0, 1, 0), Image.BICUBIC)
         m = np.array(img)[..., 3] >= 128
         ys, xs = np.nonzero(m)

@@ -1,6 +1,6 @@
 # Deltora Quest: 7-tsu no Houseki (NDS) English translation
 
-Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.json; other agents: `C:/Users/Nathan/.claude/plugins/cache/retro-translation/translate-retro-game/d6945f695321/skills/translate-retro-game/SKILL.md`; `$SKILL` = the directory holding its SKILL.md). Read it before ROM, text or QA work.
+Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.json; other agents: the folder `python tools/skill.py` prints; `$SKILL` = the directory holding its SKILL.md). Read it before ROM, text or QA work.
 
 ## Commands (run from repo root)
 - Build:    `python -X utf8 tools/build.py [--marker]`  -> build/deltora_en.nds / deltora_marker.nds (checks the dump against `rom.sha1` first)

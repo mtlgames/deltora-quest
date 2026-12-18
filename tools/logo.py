@@ -14,7 +14,9 @@ import nitro
 
 ROOT = Path(__file__).resolve().parents[1]
 GFX = ROOT / "gfx"
-SKILL = Path("C:/Users/Nathan/.claude/plugins/cache/retro-translation/translate-retro-game/d6945f695321/skills/translate-retro-game")
+import skill  # noqa: E402
+
+SKILL = Path(skill.SKILL)
 # chr: (pal, screens); 465 story, 1620 title, 1625 light (intro). 1623 is not a 1620 screen: it is the bottom title
 # screen's map over other tiles (VRAM dump work/qa/title_dump2); rendering it with 1620 only looks plausible.
 SCREENS = {465: (464, [466]), 1620: (1621, [1622]), 1625: (1624, [1626])}
@@ -88,7 +90,7 @@ def copyright_lines(a):
     region = a[y0:y1, x0:x1]
     ink = region.reshape(-1, 3)[region.sum(-1).argmin()].copy()  # the darkest pixel of the original lines
     region[:] = a[2 * y0 - y1:y0, x0:x1]
-    layer = np.array(typeset.text_image(x1 - x0, y1 - y0, COPY_LINES, font_name="sans", size=9, spacing=-2,
+    layer = np.array(typeset.text_image(x1 - x0, y1 - y0, COPY_LINES, font_name="C:/Windows/Fonts/arial.ttf", size=9, spacing=-2,
                                         fill=(255, 255, 255, 255), pad=0), float)[..., 3:] / 255
     region[:] = region * (1 - layer) + ink * layer
 
@@ -103,7 +105,7 @@ def generate(img, c):
     a[y0:y1, x0:x1] = fill(a, KATA)
     x0, y0, x1, y1 = SUB
     a[y0:y1, x0:x1] = img[y1:2 * y1 - y0, x0:x1]
-    layer = typeset.text_image(128, 16, SUBTITLE, font_name="georgia-b", size=13, fill=(255, 255, 255, 255))
+    layer = typeset.text_image(128, 16, SUBTITLE, font_name="C:/Windows/Fonts/georgiab.ttf", size=13, fill=(255, 255, 255, 255))
     m = np.array(layer)[..., 3] >= 128
     ys, xs = np.nonzero(m)
     m = m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]

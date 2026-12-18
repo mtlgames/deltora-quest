@@ -16,7 +16,9 @@ import nitro
 
 ROOT = Path(__file__).resolve().parents[1]
 GFX = ROOT / "gfx"
-SKILL = Path("C:/Users/Nathan/.claude/plugins/cache/retro-translation/translate-retro-game/d6945f695321/skills/translate-retro-game")
+import skill  # noqa: E402
+
+SKILL = Path(skill.SKILL)
 # screen: (chr, palette, top line, main line); names per glossary.md
 CARDS = {
     1694: (1693, 1689, "Chapter 1", "The Forests of Silence"),
@@ -77,7 +79,7 @@ def text_alpha(text, size):
     if not text:
         return np.zeros((1, 1))
     while True:
-        img = typeset.text_image(256, 48, text, font_name="sans", size=size, fill=(255, 255, 255, 255), pad=0)
+        img = typeset.text_image(256, 48, text, font_name="C:/Windows/Fonts/arial.ttf", size=size, fill=(255, 255, 255, 255), pad=0)
         a = np.array(img)[..., 3] / 255
         ys, xs = np.nonzero(a > 0.05)
         if xs.max() - xs.min() + 1 <= WIDTH or size <= 10:
